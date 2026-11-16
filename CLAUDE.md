@@ -15,3 +15,17 @@
 - Enable once per clone: `git config core.hooksPath .githooks`. If the clone already has local hooks in `.git/hooks` (e.g. graphify's), leave `core.hooksPath` unset and add `.git/hooks/pre-commit` containing `exec sh "$(git rev-parse --show-toplevel)/.githooks/pre-commit"` instead.
 - Install gitleaks: Windows `winget install --id Gitleaks.Gitleaks` or `scoop install gitleaks`; macOS `brew install gitleaks`; Linux: binary from https://github.com/gitleaks/gitleaks/releases. Until it is installed the hook prints a loud warning and lets the commit through.
 - Full-tree scan: `gitleaks dir . --config .gitleaks.toml --redact` (gitleaks < 8.19: `gitleaks detect --no-git --source . --config .gitleaks.toml --redact`).
+
+## Commit and push by Claude Code
+- After a task, run the build ONCE. Only if build and tests pass: commit and push yourself to the branch this repo deploys from.
+- Stage explicit file paths only. Never git add -A or "git add .". Use git --literal-pathspecs for paths with [id] or (app).
+- Run git status before commit and list the staged files in the report.
+- Never stage .env* files, or any file you did not change for this task.
+- Never force push, never rewrite history, never skip hooks. If push is rejected, stop and report.
+- One commit per task, clear message. Do not push several times in a row: every push redeploys the live app.
+- STOP and do not push (report and wait) when: the build or a test fails, a DB migration or schema change is involved, unexpected files are changed, or the task touches secrets, auth or permissions.
+- After push, wait for the deploy and check the live health URL if the app has one; say pass or fail. If it fails, say so at the top of the report.
+- End every task with one report, simple language first: what changed, files, build result, commit sha, deploy + health result, anything Yashika must do by hand.
+
+### Never stage in this repo
+- *.apk, *.aab, build output and any .env* file
