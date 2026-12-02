@@ -29,3 +29,43 @@
 
 ### Never stage in this repo
 - *.apk, *.aab, build output and any .env* file
+
+## Coolify access
+- The Coolify API is only on the server, at http://127.0.0.1:8800. Call it over SSH, with the token read ON the server from /root/.coolify-token inside the same command. The token is never printed, never copied to this PC, never put in a file here, never used with curl -v.
+- Print only the HTTP status and the JSON fields you need. Never print env values (list env NAMES only).
+- Example shape: ssh -i ~/.ssh/hetzner_designoo root@187.127.178.173 'T=$(cat /root/.coolify-token); curl -s -w "%{http_code}" -H "Authorization: Bearer $T" http://127.0.0.1:8800/api/v1/applications'
+- Touch only the app the task names. If Coolify refuses a change, stop and report. See docs/INFRA.md "Coolify access from this PC" (utility repo).
+
+## Basic functions on everything new (standing rule)
+
+Whenever a build adds a new kind of record, list, master, section or page where
+people create things, it must ship with ALL of these in the same build, without
+being asked:
+
+1. Add — create new.
+2. Edit — change it after creating (follow the existing reverse + corrected
+   copy pattern where the record is posted / final).
+3. Delete — with a confirm box; soft delete / archive with Restore where the
+   record is referred to elsewhere; reason asked where others depend on it.
+4. Remove a row — any line inside the record can be removed and added back.
+5. Select multiple — tick boxes on the list with a bulk bar ("N selected"):
+   bulk delete at minimum, plus the bulk actions that make sense for it.
+6. Merge — wherever two entries can be duplicates of the same thing (items,
+   vendors, customers, makes, packing lists and similar): select two or more →
+   Merge, with a preview of what moves where.
+7. Search — a search box on the list, and in-page search on long pages.
+8. Filters and sort on the list where it has a status, date, person or type.
+9. "Leave this page?" box (Stay here / Save as draft / Discard) on every create
+   and edit screen — use the repo's shared component (build one the first time
+   it is needed).
+10. This repo holds APK release files only; the screens are built in
+    designoo-caller, where this rule applies in full (same on phone and web,
+    permission by department + position on the server, every write recorded
+    with the actor and an audit row).
+
+Add these on top of the existing page — never remove or change the existing
+search, filters, table or layout.
+
+If one of these truly does not apply, say why. Every build report must end with
+this table, one row per function: Built / Not needed (reason). A report without
+the table is not complete.
