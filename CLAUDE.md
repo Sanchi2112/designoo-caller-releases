@@ -69,3 +69,9 @@ search, filters, table or layout.
 If one of these truly does not apply, say why. Every build report must end with
 this table, one row per function: Built / Not needed (reason). A report without
 the table is not complete.
+
+## Wait-for-deploy loops: maximum number of tries (rule, 2026-12-09)
+Every loop that waits for a deploy, a health check, a container or a job must have a
+**maximum number of tries**, and must report a failure when it reaches it. Never write
+`while true` or `until <check>; do sleep 15; done` with no limit. Shape:
+`ok=; for i in $(seq 1 40); do <check> && { ok=1; break; }; sleep 15; done; [ -n "$ok" ] || echo "FAILED: gave up after 40 tries"`
